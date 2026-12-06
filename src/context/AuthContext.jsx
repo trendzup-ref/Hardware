@@ -1,10 +1,14 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { AuthContext } from './authContextValue';
 
+const API_URL = import.meta.env.PROD
+  ? (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '')
+  : '';
+
 async function authRequest(path, options = {}) {
   let response;
   try {
-    response = await fetch(`/api/auth${path}`, {
+    response = await fetch(`${API_URL}/api/auth${path}`, {
       credentials: 'include',
       ...options,
       headers: {

@@ -12,7 +12,10 @@ const app = express();
 const allowedOrigins = new Set([
   'http://localhost:5173',
   'http://127.0.0.1:5173',
-  ...(process.env.CLIENT_URL || '').split(',').map((origin) => origin.trim()).filter(Boolean),
+  ...(process.env.CLIENT_URL || '')
+    .split(',')
+    .map((origin) => origin.trim().replace(/\/+$/, ''))
+    .filter(Boolean),
 ]);
 
 app.disable('x-powered-by');
@@ -46,7 +49,7 @@ async function start() {
   }
   await connectDB();
   const port = process.env.PORT || 5000;
-  return app.listen(port, () => {
+  return app.listen(port, '0.0.0.0', () => {
     console.log(`Hardware API listening on port ${port}`);
   });
 }
