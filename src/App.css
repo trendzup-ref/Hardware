@@ -1373,11 +1373,13 @@
 .footer-wordmark {
   position: relative;
   overflow: hidden;
+  text-align: center;
   width: 100%;
   padding: 0 3.2%;
-  color: rgba(212, 238, 22, 0.075);
-  font: 800 clamp(76px, 17.8vw, 244px)/0.82 'Manrope', sans-serif;
+  color: rgba(21, 24, 3, 0.078);
+  font: 800 clamp(90px, 19vw, 260px)/0.82 'Manrope', sans-serif;
   letter-spacing: -0.095em;
+  font-weight: 800;
   white-space: nowrap;
   cursor: crosshair;
 }
@@ -1388,7 +1390,7 @@
   overflow: hidden;
   padding: 0 3.2%;
   background: radial-gradient(
-    circle 125px at var(--spot-x, -200px) var(--spot-y, -200px),
+    circle 225px at var(--spot-x, -200px) var(--spot-y, -200px),
     rgba(212, 238, 22, 1) 0%,
     rgba(212, 238, 22, 0.85) 26%,
     rgba(212, 238, 22, 0.25) 55%,
